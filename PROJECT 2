@@ -1,0 +1,25 @@
+#PROJECT 2: PANDAS CSV READER AND BASIC ANALYSIS
+
+import pandas as pd
+
+# 1. Read CSV file
+df = pd.read_csv(r'C:\Users\joykaaria\OneDrive\Desktop\diabetess.csv')
+
+# 2. Inspect data
+print(df.head())
+print(df.tail())
+print(df.dtypes)
+
+# 3. Summary statistics
+print("Mean:\n", df.mean(numeric_only=True))
+print("Median:\n", df.median(numeric_only=True))
+print("Min:\n", df.min(numeric_only=True))
+print("Max:\n", df.max(numeric_only=True))
+print("Count:\n", df.count())
+
+# 4. Filtering and slicing
+filtered_df = df[df['Age'] > 25][['BMI', 'Age']]
+print(filtered_df)
+
+# 5. Save filtered data
+filtered_df.to_csv("filtered_data.csv", index=False)
